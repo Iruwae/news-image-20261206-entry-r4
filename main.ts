@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
+import { chmodSync, copyFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -22,3 +22,4 @@ for (const entry of readdirSync(outDir)) {
 }
 
 copyFileSync(join(repoRoot, "entry.png"), join(outDir, "entry.png"));
+chmodSync(join(outDir, "entry.png"), 0o644);
